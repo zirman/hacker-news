@@ -11,8 +11,8 @@ android {
     namespace = appId
     defaultConfig {
         applicationId = appId
-        versionCode = 53
-        versionName = "2.0.4"
+        versionCode = 54
+        versionName = "2.0.5"
     }
     signingConfigs {
         create("release") {

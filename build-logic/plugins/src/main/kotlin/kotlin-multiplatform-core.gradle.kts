@@ -18,13 +18,23 @@ plugins {
 val libs: VersionCatalog = the<VersionCatalogsExtension>().named("libs")
 kotlin {
     android {
-        val (major, _, minor) = checkNotNull(
-            """^(\d+)(\.(\d+))?$""".toRegex()
-                .matchEntire(libs.findVersion("compileSdk").get().requiredVersion),
-        ).destructured
-        compileSdk = major.toInt()
+        compileSdk {
+            val (major, _, minor) = checkNotNull(
+                """^(\d+)(\.(\d+))?$""".toRegex()
+                    .matchEntire(libs.findVersion("compileSdk").get().requiredVersion),
+            ).destructured
+            version  = release(major.toInt()) {
+                minorApiLevel = minor.toInt()
+            }
+        }
         // compileSdkPreview = libs.findVersion("compileSdkPreview").get().requiredVersion
-        minSdk = libs.findVersion("minSdk").get().requiredVersion.toInt()
+        minSdk {
+            val (major) = checkNotNull(
+                """^(\d+)$""".toRegex()
+                    .matchEntire(libs.findVersion("minSdk").get().requiredVersion),
+            ).destructured
+            version = release(major.toInt())
+        }
         // minSdkPreview = libs.findVersion("minSdkPreview").get().requiredVersion
         buildToolsVersion = libs.findVersion("buildToolsVersion").get().requiredVersion
         enableCoreLibraryDesugaring = true

@@ -15,16 +15,31 @@ plugins {
 }
 val libs: VersionCatalog = the<VersionCatalogsExtension>().named("libs")
 android {
-    val (major, _, minor) = checkNotNull(
-        """^(\d+)(\.(\d+))?$""".toRegex()
-            .matchEntire(libs.findVersion("compileSdk").get().requiredVersion),
-    ).destructured
-    compileSdk = major.toInt()
-    compileSdkMinor = minor.ifBlank { "0" }.toInt()
+    compileSdk {
+        val (major, _, minor) = checkNotNull(
+            """^(\d+)(\.(\d+))?$""".toRegex()
+                .matchEntire(libs.findVersion("compileSdk").get().requiredVersion),
+        ).destructured
+        version = release(major.toInt()) {
+            minorApiLevel = minor.toInt()
+        }
+    }
     buildToolsVersion = libs.findVersion("buildToolsVersion").get().requiredVersion
     defaultConfig {
-        minSdk = libs.findVersion("minSdk").get().requiredVersion.toInt()
-        targetSdk = libs.findVersion("targetSdk").get().requiredVersion.toInt()
+        minSdk {
+            val (major) = checkNotNull(
+                """^(\d+)$""".toRegex()
+                    .matchEntire(libs.findVersion("minSdk").get().requiredVersion),
+            ).destructured
+            version = release(major.toInt())
+        }
+        targetSdk {
+            val (major) = checkNotNull(
+                """^(\d+)$""".toRegex()
+                    .matchEntire(libs.findVersion("targetSdk").get().requiredVersion),
+            ).destructured
+            version = release(major.toInt())
+        }
         // targetSdkPreview = libs.findVersion("targetSdkPreview").get().requiredVersion
         // reduces apk sizes by not including unsupported languages
         androidResources {
