@@ -15,8 +15,12 @@ plugins {
 }
 val libs: VersionCatalog = the<VersionCatalogsExtension>().named("libs")
 android {
-    compileSdk = libs.findVersion("compileSdk").get().requiredVersion.toInt()
-    // compileSdkPreview = libs.findVersion("compileSdkPreview").get().requiredVersion
+    val (major, _, minor) = checkNotNull(
+        """^(\d+)(\.(\d+))?$""".toRegex()
+            .matchEntire(libs.findVersion("compileSdk").get().requiredVersion),
+    ).destructured
+    compileSdk = major.toInt()
+    compileSdkMinor = minor.ifBlank { "0" }.toInt()
     buildToolsVersion = libs.findVersion("buildToolsVersion").get().requiredVersion
     defaultConfig {
         minSdk = libs.findVersion("minSdk").get().requiredVersion.toInt()

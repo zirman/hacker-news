@@ -19,7 +19,11 @@ plugins {
 val libs: VersionCatalog = the<VersionCatalogsExtension>().named("libs")
 kotlin {
     android {
-        compileSdk = libs.findVersion("compileSdk").get().requiredVersion.toInt()
+        val (major, _, minor) = checkNotNull(
+            """^(\d+)(\.(\d+))?$""".toRegex()
+                .matchEntire(libs.findVersion("compileSdk").get().requiredVersion),
+        ).destructured
+        compileSdk = major.toInt()
         // compileSdkPreview = libs.findVersion("compileSdkPreview").get().requiredVersion
         minSdk = libs.findVersion("minSdk").get().requiredVersion.toInt()
         // minSdkPreview = libs.findVersion("minSdkPreview").get().requiredVersion
