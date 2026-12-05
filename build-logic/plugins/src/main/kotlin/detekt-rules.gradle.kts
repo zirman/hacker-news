@@ -13,9 +13,9 @@ detekt {
     // To enable or disable parallel execution of detekt on multiple submodules.
     parallel = true
     // point to your custom config defining rules to run, overwriting default behavior.
-//    config.setFrom("${rootProject.projectDir}/detekt.yml")
+    // config.setFrom("${rootProject.projectDir}/detekt.yml")
     baseline = projectDir.resolve("detekt-baseline.xml")
-    enableCompilerPlugin = false
+    // enableCompilerPlugin = false
     // verbose output
     debug = true
     ignoredBuildTypes = listOf("release")
@@ -24,7 +24,7 @@ dependencies {
     detektPlugins(libs.findLibrary("ktlint").get())
 }
 tasks.withType<Detekt> {
-//    config.setFrom(files("${rootProject.projectDir}/detekt.yml"))
+    // config.setFrom(files("${rootProject.projectDir}/detekt.yml"))
     reports {
         // observe findings in your browser with structure and code snippets
         html {
