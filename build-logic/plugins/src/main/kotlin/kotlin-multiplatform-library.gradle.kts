@@ -20,6 +20,9 @@ kotlin {
         languageVersion.set(JavaLanguageVersion.of(libs.findVersion("jvmToolchain").get().requiredVersion))
     }
     android {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.fromTarget(libs.findVersion("jvmTarget").get().requiredVersion))
+        }
         compileSdk {
             val (major, _, minor) = checkNotNull(
                 """^(\d+)(\.(\d+))?$""".toRegex()
@@ -49,9 +52,6 @@ kotlin {
         lint {
             warningsAsErrors = true
             baseline = file("lint-baseline.xml")
-        }
-        compilerOptions {
-            jvmTarget.set(JvmTarget.fromTarget(libs.findVersion("jvmTarget").get().requiredVersion))
         }
     }
     jvm {

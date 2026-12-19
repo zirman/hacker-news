@@ -20,6 +20,11 @@ kotlin {
     }
 }
 android {
+    compileOptions {
+        sourceCompatibility = JavaVersion.toVersion(libs.findVersion("jvmTarget").get())
+        targetCompatibility = JavaVersion.toVersion(libs.findVersion("jvmTarget").get())
+        isCoreLibraryDesugaringEnabled = true
+    }
     compileSdk {
         val (major, _, minor) = checkNotNull(
             """^(\d+)(\.(\d+))?$""".toRegex()
@@ -54,13 +59,6 @@ android {
         vectorDrawables {
             useSupportLibrary = true
         }
-    }
-    compileOptions {
-        isCoreLibraryDesugaringEnabled = true
-        sourceCompatibility =
-            JavaVersion.toVersion(libs.findVersion("jvmTarget").get().requiredVersion.toInt())
-        targetCompatibility =
-            JavaVersion.toVersion(libs.findVersion("jvmTarget").get().requiredVersion.toInt())
     }
     testOptions {
         unitTests {
