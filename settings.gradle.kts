@@ -38,3 +38,4 @@ private fun includeSubdir(name: String, directory: String) {
     include(name)
     project(name).projectDir = file("$directory/${name.removePrefix(":")}")
 }
+enableFeaturePreview("NO_IMPLICIT_LOOKUP_IN_PARENT_PROJECTS")

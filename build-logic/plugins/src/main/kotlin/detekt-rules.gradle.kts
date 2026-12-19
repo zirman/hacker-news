@@ -6,7 +6,7 @@ plugins {
 }
 val libs: VersionCatalog = the<VersionCatalogsExtension>().named("libs")
 detekt {
-    toolVersion = "2.0.0-alpha.2"
+    toolVersion = libs.findVersion("detekt").get().requiredVersion
     buildUponDefaultConfig = true // false // preconfigure defaults.
     allRules = false // activate all available (even unstable) rules.
     autoCorrect = true // To enable or disable auto formatting.
