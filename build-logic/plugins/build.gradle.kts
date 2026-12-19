@@ -2,7 +2,9 @@ plugins {
     `kotlin-dsl`
 }
 kotlin {
-    jvmToolchain(libs.versions.jvmToolchain.get().toInt())
+    jvmToolchain {
+        languageVersion.set(JavaLanguageVersion.of(libs.versions.jvmToolchain.get()))
+    }
 }
 dependencies {
     implementation(plugin(libs.plugins.kotlinMultiplatform))

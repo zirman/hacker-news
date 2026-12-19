@@ -14,6 +14,11 @@ plugins {
     id("com.google.firebase.firebase-perf")
 }
 val libs: VersionCatalog = the<VersionCatalogsExtension>().named("libs")
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(libs.findVersion("jvmToolchain").get().requiredVersion))
+    }
+}
 android {
     compileSdk {
         val (major, _, minor) = checkNotNull(

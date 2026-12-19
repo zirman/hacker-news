@@ -1,7 +1,5 @@
 @file:Suppress("OPT_IN_USAGE")
-@file:OptIn(DelicateMetroGradleApi::class)
 
-import dev.zacsweers.metro.gradle.DelicateMetroGradleApi
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
@@ -17,6 +15,9 @@ plugins {
 }
 val libs: VersionCatalog = the<VersionCatalogsExtension>().named("libs")
 kotlin {
+    jvmToolchain {
+        languageVersion.set(JavaLanguageVersion.of(libs.findVersion("jvmToolchain").get().requiredVersion))
+    }
     android {
         compileSdk {
             val (major, _, minor) = checkNotNull(
@@ -69,7 +70,6 @@ kotlin {
     compilerOptions {
         freeCompilerArgs.add("-Xexpect-actual-classes")
     }
-    jvmToolchain(libs.findVersion("jvmToolchain").get().requiredVersion.toInt())
     sourceSets {
         commonMain.dependencies {
             api(project.dependencies.platform(libs.findLibrary("kotlinCoroutinesBom").get()))

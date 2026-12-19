@@ -11,6 +11,9 @@ plugins {
 }
 val libs: VersionCatalog = the<VersionCatalogsExtension>().named("libs")
 kotlin {
+    jvmToolchain {
+        languageVersion.set(JavaLanguageVersion.of(libs.findVersion("jvmToolchain").get().requiredVersion))
+    }
     jvm("desktop") {
         compilerOptions {
             jvmTarget.set(JvmTarget.fromTarget(libs.findVersion("jvmTarget").get().requiredVersion))
@@ -19,7 +22,6 @@ kotlin {
     compilerOptions {
         freeCompilerArgs.add("-Xexpect-actual-classes")
     }
-    jvmToolchain(libs.findVersion("jvmToolchain").get().requiredVersion.toInt())
     sourceSets {
         commonMain.dependencies {
             implementation(project(":core"))

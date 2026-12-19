@@ -1,7 +1,3 @@
-@file:OptIn(ExperimentalWasmDsl::class)
-
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
-
 plugins {
     id("kotlin-multiplatform-library")
     id("org.jetbrains.kotlin.plugin.serialization")
