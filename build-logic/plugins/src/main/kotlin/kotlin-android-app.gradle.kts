@@ -14,8 +14,8 @@ plugins {
     id("com.google.firebase.firebase-perf")
 }
 val libs: VersionCatalog = the<VersionCatalogsExtension>().named("libs")
-java {
-    toolchain {
+kotlin {
+    jvmToolchain {
         languageVersion.set(JavaLanguageVersion.of(libs.findVersion("jvmToolchain").get().requiredVersion))
     }
 }
