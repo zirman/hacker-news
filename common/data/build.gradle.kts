@@ -18,7 +18,7 @@ kotlin {
     sourceSets {
         webMain.dependencies {
             implementation(libs.sqliteWeb)
-            npm("sql-js-worker", File("/Users/robertchrzanowski/AndroidStudioProjects/hacker-news/common/data/worker"))
+            implementation(npm("sql-js-worker", layout.projectDirectory.file("worker").asFile))
         }
     }
 }
